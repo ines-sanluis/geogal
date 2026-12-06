@@ -1,17 +1,31 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
+
+const LINKS = [
+  { to: "/ruta", label: "Ruta" },
+  { to: "/palabra", label: "Palabra" },
+  { to: "/concello", label: "Concello" },
+  { to: "/concellos", label: "Lista de concellos" },
+];
 
 function NavBar() {
   return (
-    <nav className="w-full flex-row flex flex-wrap gap-2 p-2 justify-between lg:justify-start lg:gap-4 lg:p-4 items-center align-bottom">
-      <Link to="/" className="text-2xl font-bold">
+    <nav className="w-full flex flex-row flex-wrap gap-x-4 gap-y-1 p-2 lg:p-4 items-center">
+      <NavLink to="/" className="text-2xl font-bold mr-2">
         🧭 GeoGal
-      </Link>
-      <Link
-        to="/concellos"
-        className="text-lg block hover:text-blue-950 active:text-blue-950"
-      >
-        Lista de concellos
-      </Link>
+      </NavLink>
+      {LINKS.map((link) => (
+        <NavLink
+          key={link.to}
+          to={link.to}
+          className={({ isActive }) =>
+            `text-base hover:text-blue-950 ${
+              isActive ? "font-semibold underline underline-offset-4" : ""
+            }`
+          }
+        >
+          {link.label}
+        </NavLink>
+      ))}
     </nav>
   );
 }
