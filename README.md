@@ -13,7 +13,7 @@ GeoGal is a center of daily games in Galician:
 - **Enxebrismos** (`/enxebrismos`): pick the correct Galician word over the Spanish-influenced one. Pairs live in `src/games/enxebrismos/data.ts`.
 - **Refráns** (`/refrans`): complete Galician proverbs. They live in `src/games/refrans/data.ts`.
 
-Each game picks its daily challenge from the date (Europe/Madrid) and keeps progress in `localStorage`.
+Each game picks its daily challenge from the date (Europe/Madrid) and keeps progress in `localStorage`. See [DATA.md](./DATA.md) for where each game's data comes from and how to update it.
 
 # Game Mechanics
 

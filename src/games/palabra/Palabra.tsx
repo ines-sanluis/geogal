@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import confetti from "canvas-confetti";
-import WORDS from "./words";
+import { ANSWERS, LIST_WORDS } from "./words";
 import {
   ALPHABET,
   LetterState,
@@ -43,7 +43,16 @@ interface PalabraState {
 }
 
 function Palabra() {
-  const [answer] = useState(() => WORDS[getDailyIndex(WORDS.length, "palabra")]);
+  const [answer] = useState(
+    () => ANSWERS[getDailyIndex(ANSWERS.length, "palabra")]
+  );
+  // Word forms from the Galician Hunspell dictionary, loaded on demand
+  const [hunspell, setHunspell] = useState<Set<string> | null>(null);
+  useEffect(() => {
+    import("./hunspell-words").then(({ default: words }) =>
+      setHunspell(new Set(words.map(normalizeWord)))
+    );
+  }, []);
   const [guesses, setGuesses] = useState<string[]>(
     () => loadDaily<PalabraState>(STORAGE_KEY)?.guesses || []
   );
@@ -65,6 +74,16 @@ function Palabra() {
       toast.warning(`A palabra ten que ter ${WORD_LENGTH} letras`);
       return;
     }
+    const isKnown =
+      LIST_WORDS.has(current) ||
+      current === target ||
+      // Until the dictionary loads, don't reject words we can't check yet
+      !hunspell ||
+      hunspell.has(current);
+    if (!isKnown) {
+      toast.error("Esa palabra non está no dicionario");
+      return;
+    }
     if (guesses.includes(current)) {
       toast.warning("Xa probaches esa palabra");
       return;
@@ -75,7 +94,7 @@ function Palabra() {
     if (current === target) {
       confetti({ particleCount: 120, spread: 90, origin: { y: 0.6 } });
     }
-  }, [current, guesses, isGameOver, target]);
+  }, [current, guesses, isGameOver, target, hunspell]);
 
   const pressKey = useCallback(
     (key: string) => {
