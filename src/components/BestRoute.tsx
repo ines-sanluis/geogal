@@ -7,7 +7,7 @@ import Hints from "./Hints";
 import GuessInput from "./GuessInput";
 import Heading from "./Heading";
 import Results from "./Results";
-import validatePath from "../utils/validatePath";
+import validatePath, { toCanonicalName } from "../utils/validatePath";
 import Guesses from "./Guesses";
 import getGame, {
   saveSolution,
@@ -18,10 +18,11 @@ import getHints from "../utils/hints";
 import { areDifferentSolutions } from "../utils/compareString";
 
 const BestRoute = () => {
-  const gameplay = getGame();
+  // Read the stored/daily game only once, not on every render
+  const [gameplay] = React.useState(getGame);
   const startPoint = gameplay.start;
   const endPoint = gameplay.end;
-  const officialSolution = gameplay.officialSolution;
+  const officialSolution = gameplay.officialSolution || [];
   const [userSolution, setUserSolution] = React.useState<string[] | undefined>(
     undefined
   );
@@ -33,21 +34,20 @@ const BestRoute = () => {
     gameplay.guesses || []
   );
   const [hasWon, setHasWon] = React.useState(gameplay.hasWon || false);
-  const maxGuesses =
-    officialSolution && officialSolution[0]
-      ? officialSolution[0].length + 5
-      : 0;
+  // Remember if the game was already finished when the page loaded, so we
+  // don't throw confetti again on every reload
+  const wasGameOverOnLoad = React.useRef(gameplay.isGameOver || false);
+  // Municipalities between start and end in the shortest route, plus margin
+  const maxGuesses = Math.max(0, officialSolution.length - 2) + 5;
   const suggestions = React.useMemo(
     () => getSuggestions(startPoint, endPoint),
     [startPoint, endPoint]
   );
 
-  if (!officialSolution) {
-    return <div>Parece que hoxe hai un problema...</div>;
-  }
-
   useEffect(() => {
-    saveSolution(startPoint, endPoint, officialSolution, userSolution);
+    if (officialSolution.length > 0) {
+      saveSolution(startPoint, endPoint, officialSolution, userSolution);
+    }
   }, [officialSolution, userSolution, startPoint, endPoint]);
 
   const onHintClick = useCallback(() => {
@@ -86,7 +86,9 @@ const BestRoute = () => {
       if (areDifferentSolutions(result.path, officialSolution)) {
         setUserSolution(result.path);
       }
-      launchConfetti();
+      if (!wasGameOverOnLoad.current) {
+        launchConfetti();
+      }
       setHasWon(true);
     }
     if (alreadyGuessed.length >= maxGuesses || result.valid) {
@@ -95,16 +97,25 @@ const BestRoute = () => {
     }
   }, [alreadyGuessed, maxGuesses]);
 
-  const onGuess = useCallback((municipality: string) => {
-    const s = suggestions.map((s) => s.toLowerCase());
-    if (s.includes(municipality.toLowerCase())) {
-      setAlreadyGuessed((guessed: string[]) => {
-        const newGuesses = [...guessed, municipality];
-        saveGuesses(newGuesses);
-        return newGuesses;
-      });
-    }
-  }, []);
+  const onGuess = useCallback(
+    (municipality: string) => {
+      // Store the official name, whatever casing the user typed
+      const name = toCanonicalName(municipality);
+      if (name && suggestions.includes(name)) {
+        setAlreadyGuessed((guessed: string[]) => {
+          if (guessed.includes(name)) return guessed;
+          const newGuesses = [...guessed, name];
+          saveGuesses(newGuesses);
+          return newGuesses;
+        });
+      }
+    },
+    [suggestions]
+  );
+
+  if (officialSolution.length === 0) {
+    return <div>Parece que hoxe hai un problema...</div>;
+  }
 
   return (
     <div className="flex flex-col gap-2 w-full md:max-w-[45vh] p-2">
@@ -119,20 +130,17 @@ const BestRoute = () => {
         </span>
         <span>?</span>
       </h3>
-      {officialSolution && (
-        <Map
-          data={geojsonData}
-          startPoint={startPoint}
-          endPoint={endPoint}
-          alreadyGuessed={alreadyGuessed}
-          isGameOver={isGameOver}
-          solution={userSolution || officialSolution}
-        />
-      )}
+      <Map
+        data={geojsonData}
+        startPoint={startPoint}
+        endPoint={endPoint}
+        alreadyGuessed={alreadyGuessed}
+        isGameOver={isGameOver}
+        solution={userSolution || officialSolution}
+      />
       <Heading
         title="Adiviña a ruta máis curta"
-        extraText={`${alreadyGuessed.length} / ${maxGuesses}
-        intentos`}
+        extraText={`${alreadyGuessed.length} / ${maxGuesses} intentos`}
       />
       <GuessInput
         start={startPoint}

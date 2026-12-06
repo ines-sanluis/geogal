@@ -3,7 +3,7 @@ import BestRoute from "./components/BestRoute";
 import Learn from "./components/Learn";
 import NavBar from "./components/NavBar";
 import { ToastContainer } from "react-toastify";
-import { Analytics } from "@vercel/analytics";
+import { Analytics } from "@vercel/analytics/react";
 
 function App() {
   return (

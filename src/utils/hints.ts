@@ -15,7 +15,7 @@ function getHints(start: string, end: string, solutions: string[]) {
     },
     {
       text: isPlural
-        ? `Outros dos concellos comeza coa letra "${restOfSolutions[1].charAt(
+        ? `Outro dos concellos comeza coa letra "${restOfSolutions[1].charAt(
             0
           )}"`
         : `A seguinte letra é "${restOfSolutions[0].charAt(1)}"`,

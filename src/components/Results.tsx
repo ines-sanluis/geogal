@@ -53,8 +53,8 @@ function Results({
               : "Atopaches unha ruta alternativa "}
             {incorrectGuesses == 0
               ? "sen cometer ningún erro"
-              : `con ${incorrectGuesses} erros`}
-            . Usaches {usedHints} pistas. Serás quen de repetilo mañá?
+              : `con ${incorrectGuesses} erro${incorrectGuesses === 1 ? "" : "s"}`}
+            . Usaches {usedHints} pista{usedHints === 1 ? "" : "s"}. Serás quen de repetilo mañá?
           </p>
           {!wasOfficialSolution && officialSolution && (
             <p>
@@ -78,7 +78,8 @@ function Results({
           ) : (
             <p>
               Acertaches {correctGuesses} concello
-              {correctGuesses > 1 ? "s" : ""} e usaches {usedHints} pistas. A
+              {correctGuesses > 1 ? "s" : ""} e usaches {usedHints} pista
+              {usedHints === 1 ? "" : "s"}. A
               solución era{" "}
               <span className="font-semibold">{solution.join(" > ")}</span>.
               Volve mañá para intentalo de novo!
