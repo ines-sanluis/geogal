@@ -13,6 +13,8 @@ import {
 import useTimeUntilMidnight from "../../hooks/useTimeUntilMidnight";
 import ShareResult from "../../components/ShareResult";
 import Button from "../../components/Button";
+import Stats from "../../components/Stats";
+import useKeyboardShortcuts from "../../hooks/useKeyboardShortcuts";
 
 const STORAGE_KEY = "xeo-gal-grupos";
 const MAX_MISTAKES = 4;
@@ -107,6 +109,20 @@ function Grupos() {
     }
   };
 
+  // Enter submits, Escape clears the selection
+  useKeyboardShortcuts((key) => {
+    if (isGameOver) return false;
+    if (key === "Enter" && selected.length === 4) {
+      submit();
+      return true;
+    }
+    if (key === "Escape") {
+      setSelected([]);
+      return true;
+    }
+    return false;
+  });
+
   const shareText = () =>
     `🧩 Catro grupos #${getDayNumber()}\n${attempts
       .map((a) =>
@@ -184,6 +200,7 @@ function Grupos() {
                 : `Parabéns! Con ${mistakes} erro${mistakes === 1 ? "" : "s"}.`
               : "Esta vez non puido ser."}
           </p>
+          <Stats game={STORAGE_KEY} won={hasWon} />
           <ShareResult text={shareText} />
           <p>Novos grupos en {timeLeft}.</p>
         </div>

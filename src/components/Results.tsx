@@ -2,6 +2,7 @@ import { isStringInArray } from "../utils/compareString";
 import useTimeUntilMidnight from "../hooks/useTimeUntilMidnight";
 import Heading from "./Heading";
 import ShareButtons from "./ShareButtons";
+import Stats from "./Stats";
 
 function Results({
   usedHints,
@@ -87,6 +88,7 @@ function Results({
           )}
         </>
       )}
+      <Stats game="xeo-gal-ruta" won={hasWon} />
       <ShareButtons
         score={score}
         correctGuesses={correctGuesses}

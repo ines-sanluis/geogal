@@ -4,6 +4,8 @@ import { getDayNumber, loadDaily, saveDaily } from "../utils/date";
 import useTimeUntilMidnight from "../hooks/useTimeUntilMidnight";
 import ShareResult from "./ShareResult";
 import Button from "./Button";
+import Stats from "./Stats";
+import useKeyboardShortcuts from "../hooks/useKeyboardShortcuts";
 
 export interface Question {
   prompt: React.ReactNode;
@@ -24,12 +26,14 @@ function Quiz({
   storageKey,
   shareTitle,
   questions,
+  source,
 }: {
   title: string;
   description: React.ReactNode;
   storageKey: string;
   shareTitle: string;
   questions: Question[];
+  source?: React.ReactNode;
 }) {
   const [answers, setAnswers] = useState<string[]>(
     () => loadDaily<QuizState>(storageKey)?.answers || []
@@ -111,6 +115,7 @@ function Quiz({
               </li>
             ))}
           </ul>
+          <Stats game={storageKey} won={score * 2 >= questions.length} />
           <ShareResult text={shareText} />
           <p className="text-center">Novo reto en {timeLeft}.</p>
         </div>
@@ -126,6 +131,7 @@ function Quiz({
           isLast={index === questions.length - 1}
         />
       )}
+      {source && <p className="text-xs opacity-70">{source}</p>}
     </div>
   );
 }
@@ -148,6 +154,21 @@ function QuestionCard({
   isLast: boolean;
 }) {
   const answered = chosen !== undefined;
+
+  // 1, 2, 3... choose an option; Enter or space go to the next question
+  useKeyboardShortcuts((key) => {
+    const n = Number(key);
+    if (!answered && n >= 1 && n <= question.options.length) {
+      onChoose(question.options[n - 1]);
+      return true;
+    }
+    if (answered && (key === "Enter" || key === " ")) {
+      onNext();
+      return true;
+    }
+    return false;
+  });
+
   return (
     <div className="flex flex-col gap-3">
       <p className="text-sm font-semibold">
@@ -155,7 +176,7 @@ function QuestionCard({
       </p>
       <div className="text-xl font-semibold">{question.prompt}</div>
       <div className="flex flex-col gap-2">
-        {question.options.map((option) => {
+        {question.options.map((option, i) => {
           let style =
             "bg-blue-50 border-blue-200 hover:border-blue-500 text-blue-950 cursor-pointer";
           if (answered && option === question.answer) {
@@ -176,6 +197,9 @@ function QuestionCard({
                 answered ? "cursor-default" : ""
               } ${style}`}
             >
+              <kbd className="hidden md:inline-flex mr-3 w-6 h-6 items-center justify-center rounded border border-current text-xs opacity-60 font-sans">
+                {i + 1}
+              </kbd>
               {option}
             </button>
           );
@@ -190,7 +214,7 @@ function QuestionCard({
             </p>
           )}
           <Button
-            text={isLast ? "Ver resultado" : "Seguinte"}
+            text={isLast ? "Ver resultado ⏎" : "Seguinte ⏎"}
             disabled={false}
             onClick={onNext}
           />

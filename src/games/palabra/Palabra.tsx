@@ -19,6 +19,7 @@ import {
 } from "../../utils/date";
 import useTimeUntilMidnight from "../../hooks/useTimeUntilMidnight";
 import ShareResult from "../../components/ShareResult";
+import Stats from "../../components/Stats";
 
 const STORAGE_KEY = "xeo-gal-palabra";
 const EMOJI: Record<LetterState, string> = {
@@ -200,6 +201,7 @@ function Palabra() {
             A palabra era{" "}
             <span className="font-bold uppercase">{answer}</span>.
           </p>
+          <Stats game={STORAGE_KEY} won={hasWon} />
           <ShareResult text={shareText} />
           <p>Próxima palabra en {timeLeft}.</p>
         </div>
