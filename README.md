@@ -2,6 +2,16 @@
 
 A geographical game where players must find the shortest path between two municipalities in Galicia, challenging their geographic knowledge and routing skills.
 
+# Games
+
+GeoGal is a center of daily games in Galician:
+
+- **A ruta máis curta** (`/ruta`): find the shortest path between two municipalities.
+- **Palabra do día** (`/palabra`): guess a five-letter Galician word in six tries. Words live in `src/games/palabra/words.ts`.
+- **Concello misterioso** (`/concello`): guess a municipality from its silhouette, with distance and direction clues.
+
+Each game picks its daily challenge from the date (Europe/Madrid) and keeps progress in `localStorage`.
+
 # Game Mechanics
 
 The game challenges players to find the shortest path between two Galician municipalities. Each player guess is evaluated against two key criteria:

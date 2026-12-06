@@ -1,6 +1,9 @@
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import BestRoute from "./components/BestRoute";
 import Learn from "./components/Learn";
+import Home from "./pages/Home";
+import Palabra from "./games/palabra/Palabra";
+import Concello from "./games/concello/Concello";
 import NavBar from "./components/NavBar";
 import { ToastContainer } from "react-toastify";
 import { Analytics } from "@vercel/analytics/react";
@@ -14,12 +17,10 @@ function App() {
         <ToastContainer theme="dark" position="bottom-center" hideProgressBar />
 
         <Routes>
-          <Route
-            path="/"
-            element={
-              <BestRoute startPoint="Santiago de Compostela" endPoint="Touro" />
-            }
-          />
+          <Route path="/" element={<Home />} />
+          <Route path="/ruta" element={<BestRoute />} />
+          <Route path="/palabra" element={<Palabra />} />
+          <Route path="/concello" element={<Concello />} />
           <Route path="/concellos" element={<Learn />} />
         </Routes>
 
