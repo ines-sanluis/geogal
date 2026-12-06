@@ -13,6 +13,7 @@ import {
 } from "../../utils/date";
 import useTimeUntilMidnight from "../../hooks/useTimeUntilMidnight";
 import ShareResult from "../../components/ShareResult";
+import Stats from "../../components/Stats";
 import { Link } from "react-router-dom";
 
 const STORAGE_KEY = "xeo-gal-concello";
@@ -208,6 +209,7 @@ function Concello() {
             O concello era <span className="font-bold">{answer}</span> (
             {answerFeature.properties?.PROVINCIA}).
           </p>
+          <Stats game={STORAGE_KEY} won={hasWon} />
           <ShareResult text={shareText} />
           <Link
             to="/concellos"

@@ -13,7 +13,7 @@ const NOT_ANSWERS = new Set([
   "theta", "gamma", "sigma", "omega", "mahdi", "xihad", "sunna",
   // vulgar or offensive
   "merda", "fóder", "foder", "fodón", "vulva", "porno", "cagar", "cagán",
-  "cagón", "peido", "zorra", "puñal", "droga", "orxía", "crica",
+  "cagón", "peido", "coito", "zorra", "puñal", "droga", "orxía", "crica",
 ]);
 
 const isPlayable = (word: string) => {

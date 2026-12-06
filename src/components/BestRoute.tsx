@@ -9,6 +9,7 @@ import Heading from "./Heading";
 import Results from "./Results";
 import validatePath, { toCanonicalName } from "../utils/validatePath";
 import Guesses from "./Guesses";
+import Learn from "./Learn";
 import getGame, {
   saveSolution,
   saveGuesses,
@@ -34,6 +35,7 @@ const BestRoute = () => {
     gameplay.guesses || []
   );
   const [hasWon, setHasWon] = React.useState(gameplay.hasWon || false);
+  const [panel, setPanel] = React.useState<"help" | "list" | null>(null);
   // Remember if the game was already finished when the page loaded, so we
   // don't throw confetti again on every reload
   const wasGameOverOnLoad = React.useRef(gameplay.isGameOver || false);
@@ -119,6 +121,59 @@ const BestRoute = () => {
 
   return (
     <div className="flex flex-col gap-2 w-full md:max-w-[45vh] p-2">
+      <div className="flex justify-end gap-2">
+        <button
+          type="button"
+          onClick={() => setPanel(panel === "list" ? null : "list")}
+          aria-expanded={panel === "list"}
+          className={`px-2.5 py-1 rounded-full text-sm font-semibold border-2 border-blue-300 ${
+            panel === "list" ? "bg-blue-600 text-white" : "bg-blue-100 text-blue-950"
+          }`}
+        >
+          📚 Concellos
+        </button>
+        <button
+          type="button"
+          onClick={() => setPanel(panel === "help" ? null : "help")}
+          aria-expanded={panel === "help"}
+          aria-label="Como se xoga"
+          className={`w-8 h-8 rounded-full text-sm font-bold border-2 border-blue-300 ${
+            panel === "help" ? "bg-blue-600 text-white" : "bg-blue-100 text-blue-950"
+          }`}
+        >
+          ?
+        </button>
+      </div>
+      {panel === "help" && (
+        <div className="text-sm bg-blue-50 text-blue-950 rounded-lg p-3 flex flex-col gap-1">
+          <p>
+            Escribe os concellos polos que pasarías para ir dun concello ao
+            outro, cruzando só fronteiras entre concellos veciños. Gañas
+            cando os concellos que escribiches forman un camiño completo.
+          </p>
+          <p>
+            Tes un número limitado de intentos e podes pedir pistas, pero
+            restan puntos.
+          </p>
+          <p className="text-xs opacity-70">
+            Inspirado en{" "}
+            <a
+              href="https://travle.earth"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+            >
+              travle.earth
+            </a>
+            .
+          </p>
+        </div>
+      )}
+      {panel === "list" && (
+        <div className="bg-blue-50/50 rounded-lg p-2">
+          <Learn embedded />
+        </div>
+      )}
       <h3 className="flex flex-wrap text-2xl font-semibold ">
         <span>Como podo ir de </span>
         <span className="ml-2 mr-2 font-bold px-2 py-0.5 rounded-lg bg-teal-500 text-blue-50">

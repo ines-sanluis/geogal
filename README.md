@@ -6,12 +6,18 @@ A geographical game where players must find the shortest path between two munici
 
 GeoGal is a center of daily games in Galician:
 
+- **Palabra do día** (`/palabra`): guess a five-letter Galician word in six tries.
+- **Escaleira** (`/escaleira`): go from one word to another changing one letter at a time.
+- **Catro grupos** (`/grupos`): sort 16 words into four groups of four.
+- **Sopa de letras** (`/sopa`): find eight words of the day's theme in a letter grid.
 - **A ruta máis curta** (`/ruta`): find the shortest path between two municipalities.
-- **Palabra do día** (`/palabra`): guess a five-letter Galician word in six tries. Words live in `src/games/palabra/words.ts`.
 - **Concello misterioso** (`/concello`): guess a municipality from its silhouette, with distance and direction clues.
-- **Catro grupos** (`/grupos`): sort 16 words into four groups of four. Puzzles live in `src/games/grupos/data.ts`.
-- **Enxebrismos** (`/enxebrismos`): pick the correct Galician word over the Spanish-influenced one. Pairs live in `src/games/enxebrismos/data.ts`.
-- **Refráns** (`/refrans`): complete Galician proverbs. They live in `src/games/refrans/data.ts`.
+- **Contrarreloxo de provincias** (`/provincias`): place as many municipalities as possible in their province in one minute.
+- **Ríos e montes** (`/rios`): questions about Galician rivers, mountain ranges and peaks.
+- **Enxebrismos** (`/enxebrismos`): pick the correct Galician word over the Spanish-influenced one.
+- **Refráns** (`/refrans`): find the missing word of traditional Galician proverbs.
+
+All games keep statistics (games played, wins and streaks), and the multiple-choice ones can be played with the keyboard (1-4 to answer, Enter to continue). The list of games lives in `src/games/registry.ts`.
 
 Each game picks its daily challenge from the date (Europe/Madrid) and keeps progress in `localStorage`. See [DATA.md](./DATA.md) for where each game's data comes from and how to update it.
 

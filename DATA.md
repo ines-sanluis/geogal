@@ -56,14 +56,33 @@ To update the dictionary:
 
 The app loads this list on demand, only when *Palabra do día* is opened. Guesses are compared without accents, and Ñ counts as its own letter.
 
-## Catro grupos, Enxebrismos and Refráns
+## Escaleira
+
+Uses the same daily-answer list as *Palabra do día* (see above). Every day a start word is picked and a target word exactly four one-letter changes away, both from that list. The intermediate words a player types are checked against both word lists.
+
+## Contrarreloxo de provincias
+
+Uses the municipality names and provinces from `src/data/municipalities-wgs84.ts` (see *Municipalities of Galicia*).
+
+## Refráns
+
+`src/games/refrans/data.ts` holds 45 proverbs from the page [Proverbios galegos](https://gl.wikiquote.org/wiki/Proverbios_galegos) of Galician Wikiquote, licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The game credits the source. Vulgar and sexist proverbs were left out, and the text is kept as published there. The word between brackets in each proverb is the one the player has to guess.
+
+[refraneirogalego.com](http://refraneirogalego.com) was considered too, but it only works over plain HTTP (its HTTPS certificate belongs to another domain) and states no reuse terms, so nothing was taken from it.
+
+## Content written for the project
 
 The content of these games was written for this project and should be reviewed by a native speaker:
 
 | Game | File | Content |
 | --- | --- | --- |
 | Catro grupos | `src/games/grupos/data.ts` | Puzzles of four groups of four words on Galician themes (food, mythology, geography, traditions...). |
+| Sopa de letras | `src/games/sopa/themes.ts` | Themes of eight words each (seafood, trees, music, mythology, weather...). |
 | Enxebrismos | `src/games/enxebrismos/data.ts` | Pairs of a Spanish-influenced word and the correct Galician form. Only clear cases are included, where the first form is not accepted by the dictionary of the [Real Academia Galega](https://academia.gal/dicionario). |
-| Refráns | `src/games/refrans/data.ts` | Well-known Galician proverbs, split into beginning and ending. |
+| Ríos e montes | `src/games/rios/data.ts` | Questions about where rivers flow into, which towns they cross, and Galician mountain ranges and peaks, each with three wrong options. |
 
-To add content, edit those files. The daily challenge is picked from the date in Europe/Madrid, so every player gets the same one.
+To add content, edit those files.
+
+## Daily challenge and player data
+
+Every game picks its daily challenge from the date in Europe/Madrid, so every player gets the same one. Progress and statistics are stored only in the player's browser (`localStorage`); there are no accounts or cookies. Visits are counted with [Vercel Web Analytics](https://vercel.com/docs/analytics), which does not use cookies.
