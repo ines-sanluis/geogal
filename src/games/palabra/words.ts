@@ -1,7 +1,7 @@
 // Five-letter Galician words for "Palabra do día". Accents are kept for
 // display; the game compares letters without accents (Ñ stays a letter).
 const WORDS = [
-  "praia", "chuva", "verde", "noite", "terra", "rapaz", "muiño", "pedra",
+  "praia", "chuva", "verde", "noite", "terra", "rapaz", "muíño", "pedra",
   "campo", "monte", "vento", "folla", "polbo", "peixe", "barco", "porto",
   "gaita", "canto", "festa", "verán", "néboa", "forno", "cunca", "corvo",
   "leite", "rosca", "amigo", "libro", "carta", "verba", "lenda", "meiga",

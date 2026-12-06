@@ -4,6 +4,9 @@ const LINKS = [
   { to: "/ruta", label: "Ruta" },
   { to: "/palabra", label: "Palabra" },
   { to: "/concello", label: "Concello" },
+  { to: "/grupos", label: "Grupos" },
+  { to: "/enxebrismos", label: "Enxebrismos" },
+  { to: "/refrans", label: "Refráns" },
   { to: "/concellos", label: "Lista de concellos" },
 ];
 
