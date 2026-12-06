@@ -17,14 +17,15 @@ const GuessInput = ({
   isGameOver: boolean;
   suggestions: string[];
 }) => {
-  const [currentGuess, setCurrentGuess] = React.useState("");
+  const [rawGuess, setCurrentGuess] = React.useState("");
 
   const handleSubmit = () => {
     if (isGameOver) {
       return;
     }
+    const currentGuess = rawGuess.trim();
     if (currentGuess) {
-      let isAlreadyGuessed = isStringInArray(alreadyGuessed, currentGuess);
+      const isAlreadyGuessed = isStringInArray(alreadyGuessed, currentGuess);
       if (isAlreadyGuessed) {
         toast.warning("Xa tes a " + currentGuess + " na túa ruta.");
         return;
@@ -52,7 +53,7 @@ const GuessInput = ({
     >
       <div className="relative text-blue-950 flex items-center relative w-full border border-blue-200 rounded-lg shadow-md">
         <input
-          className={`rounded-lg h-12 px-3 w-full ${
+          className={`rounded-l-lg h-12 px-3 w-full ${
             isGameOver
               ? "bg-blue-100 cursor-not-allowed"
               : "cursor-pointer bg-blue-50"
@@ -60,21 +61,24 @@ const GuessInput = ({
             `}
           type="text"
           disabled={isGameOver}
-          value={currentGuess}
+          value={rawGuess}
           onChange={(e) => setCurrentGuess(e.target.value)}
-          // onClick or onEnter call handleSubmit
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === "OK") {
               handleSubmit();
             }
           }}
-          onClick={(e) => {
-            e.preventDefault();
-            handleSubmit();
-          }}
           placeholder="Escribe o nome dun concello..."
           list={"suggestions"}
         />
+        <button
+          type="button"
+          onClick={handleSubmit}
+          disabled={isGameOver}
+          className="h-12 px-4 rounded-r-lg font-semibold text-blue-50 bg-blue-500 hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          Engadir
+        </button>
         <datalist id="suggestions">
           {suggestions.map((name) => (
             <option key={name} value={name}>

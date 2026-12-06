@@ -37,12 +37,10 @@ const Map = ({
 }) => {
   const [showAll, setShowAll] = useState(false);
   const svgRef = useRef<SVGSVGElement>(null);
-  const zoomState = useRef();
-
-  if (!startPoint || !endPoint) return <div>Error</div>;
+  const zoomState = useRef<d3.ZoomTransform>();
 
   useEffect(() => {
-    if (!data || !svgRef.current) {
+    if (!data || !svgRef.current || !startPoint || !endPoint) {
       return;
     }
 
@@ -131,7 +129,17 @@ const Map = ({
       svg.transition().call(zoom.transform, d3.zoomIdentity);
     });
     // Add listener for zoom key events
-    d3.select("body").on("keydown", (event) => {
+    d3.select("body").on("keydown", (event: KeyboardEvent) => {
+      // Don't zoom/pan while the user is typing a municipality name
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
       if (event.key === "+") {
         svg.transition().call(zoom.scaleBy, 1.3);
       } else if (event.key === "-") {
@@ -148,7 +156,12 @@ const Map = ({
         svg.transition().call(zoom.translateBy, -10, 0);
       }
     });
-  }, [alreadyGuessed, showAll, isGameOver]);
+    return () => {
+      d3.select("body").on("keydown", null);
+    };
+  }, [data, startPoint, endPoint, alreadyGuessed, showAll, isGameOver, solution]);
+
+  if (!startPoint || !endPoint) return <div>Error</div>;
 
   return (
     <section className="relative w-full">
@@ -162,10 +175,11 @@ const Map = ({
           type="border"
           icon={<FaBorderAll />}
           onClick={() => setShowAll((prev) => !prev)}
+          active={showAll}
         />
       </div>
       <div className="absolute bottom-2 right-2 flex gap-1">
-        <ZoomButton type="in" icon={<FaPlus />} active={showAll} />
+        <ZoomButton type="in" icon={<FaPlus />} />
         <ZoomButton type="out" icon={<FaMinus />} />
         <ZoomButton type="reset" icon={<FaArrowRotateRight />} />
       </div>

@@ -8,7 +8,10 @@ export function saveGuesses(guesses: string[], usedHints?: number) {
   const gameplay = getGameFromStorage();
   if (gameplay) {
     gameplay.guesses = guesses;
-    gameplay.usedHints = usedHints;
+    // Only overwrite the hints when given, so saving a guess keeps them
+    if (usedHints !== undefined) {
+      gameplay.usedHints = usedHints;
+    }
     saveGame(gameplay);
   }
 }
@@ -24,7 +27,9 @@ export function saveSolution(
   userSolution?: string[]
 ) {
   const gameplay = getGameFromStorage();
-  if (gameplay) {
+  // Only update a game stored for today: a game from a previous day must not
+  // carry its guesses, hints or result over to today's challenge.
+  if (gameplay && gameplay.date === getTodayString()) {
     gameplay.officialSolution = officialSolution;
     gameplay.userSolution = userSolution;
     gameplay.start = start;
@@ -54,8 +59,12 @@ export function saveResult(hasWon: boolean) {
 }
 
 function getGameFromStorage(): GamePlay | null {
-  const gameplay = localStorage.getItem(KEY);
-  return gameplay ? JSON.parse(gameplay) : null;
+  try {
+    const gameplay = localStorage.getItem(KEY);
+    return gameplay ? JSON.parse(gameplay) : null;
+  } catch {
+    return null;
+  }
 }
 
 function getGame(): GamePlay {
@@ -77,8 +86,9 @@ function getGame(): GamePlay {
   let end = keys[Math.abs(dateHash * 2) % keys.length];
   let officialSolution = findShortestRoute(start, end);
 
-  // Use default game
-  if (!officialSolution || officialSolution.length == 2) {
+  // Use default game when there is no route, or when start and end are the
+  // same municipality or neighbours (nothing to guess)
+  if (!officialSolution || officialSolution.length <= 2) {
     start = "Viveiro";
     end = "Samos";
     officialSolution = findShortestRoute(start, end);
