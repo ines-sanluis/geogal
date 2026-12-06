@@ -9,8 +9,11 @@ GeoGal is a center of daily games in Galician:
 - **A ruta máis curta** (`/ruta`): find the shortest path between two municipalities.
 - **Palabra do día** (`/palabra`): guess a five-letter Galician word in six tries. Words live in `src/games/palabra/words.ts`.
 - **Concello misterioso** (`/concello`): guess a municipality from its silhouette, with distance and direction clues.
+- **Catro grupos** (`/grupos`): sort 16 words into four groups of four. Puzzles live in `src/games/grupos/data.ts`.
+- **Enxebrismos** (`/enxebrismos`): pick the correct Galician word over the Spanish-influenced one. Pairs live in `src/games/enxebrismos/data.ts`.
+- **Refráns** (`/refrans`): complete Galician proverbs. They live in `src/games/refrans/data.ts`.
 
-Each game picks its daily challenge from the date (Europe/Madrid) and keeps progress in `localStorage`.
+Each game picks its daily challenge from the date (Europe/Madrid) and keeps progress in `localStorage`. See [DATA.md](./DATA.md) for where each game's data comes from and how to update it.
 
 # Game Mechanics
 

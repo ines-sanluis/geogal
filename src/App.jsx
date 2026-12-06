@@ -4,6 +4,9 @@ import Learn from "./components/Learn";
 import Home from "./pages/Home";
 import Palabra from "./games/palabra/Palabra";
 import Concello from "./games/concello/Concello";
+import Enxebrismos from "./games/enxebrismos/Enxebrismos";
+import Refrans from "./games/refrans/Refrans";
+import Grupos from "./games/grupos/Grupos";
 import NavBar from "./components/NavBar";
 import { ToastContainer } from "react-toastify";
 import { Analytics } from "@vercel/analytics/react";
@@ -21,6 +24,9 @@ function App() {
           <Route path="/ruta" element={<BestRoute />} />
           <Route path="/palabra" element={<Palabra />} />
           <Route path="/concello" element={<Concello />} />
+          <Route path="/grupos" element={<Grupos />} />
+          <Route path="/enxebrismos" element={<Enxebrismos />} />
+          <Route path="/refrans" element={<Refrans />} />
           <Route path="/concellos" element={<Learn />} />
         </Routes>
 

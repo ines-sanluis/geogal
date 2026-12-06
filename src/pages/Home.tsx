@@ -32,6 +32,28 @@ const GAMES: GameInfo[] = [
       "Descobre o concello pola súa silueta, coa distancia e a dirección como pistas.",
     storageKey: "xeo-gal-concello",
   },
+  {
+    path: "/grupos",
+    emoji: "🧩",
+    title: "Catro grupos",
+    description:
+      "Dezaseis palabras, catro grupos. Atopa o que teñen en común sen caer nas trampas.",
+    storageKey: "xeo-gal-grupos",
+  },
+  {
+    path: "/enxebrismos",
+    emoji: "🗣️",
+    title: "Enxebrismos",
+    description: "Escolle a forma galega correcta e despídete dos castelanismos.",
+    storageKey: "xeo-gal-enxebrismos",
+  },
+  {
+    path: "/refrans",
+    emoji: "📜",
+    title: "Refráns",
+    description: "Remata os refráns da sabedoría popular galega.",
+    storageKey: "xeo-gal-refrans",
+  },
 ];
 
 // The route game keeps its own storage format
@@ -49,8 +71,9 @@ function routePlayedToday() {
 
 function isDone(game: GameInfo) {
   if (!game.storageKey) return routePlayedToday();
-  const state = loadDaily<{ guesses: string[] }>(game.storageKey);
-  return !!state && state.guesses.length > 0;
+  // Each game stores its progress as a list (guesses, answers, attempts)
+  const state = loadDaily<Record<string, unknown[]>>(game.storageKey);
+  return !!state && Object.values(state).some((v) => v.length > 0);
 }
 
 function Home() {
